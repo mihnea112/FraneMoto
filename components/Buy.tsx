@@ -16,7 +16,7 @@ export default function Buy({ product: p, vehicle, title, category }: { product:
 
   return (
     <div className="grid gap-8 md:grid-cols-2">
-      <div className="relative aspect-[4/3] self-start border border-line">
+      <div className="relative aspect-[4/3] self-start overflow-hidden rounded-2xl border border-line">
         <Image src={p.image} alt={title} fill priority sizes="(min-width:768px) 50vw, 100vw" className="object-contain p-8" />
       </div>
       <div className="space-y-4">
@@ -25,7 +25,7 @@ export default function Buy({ product: p, vehicle, title, category }: { product:
           <p className="text-muted">Pentru {vehicle}</p>
         </div>
         <p className="text-3xl font-bold tabular-nums">{lei(p.price)} <span className="text-sm font-normal text-muted">/ {p.unit}</span></p>
-        {p.note && <p className="bg-soft p-3 text-sm">{p.note}</p>}
+        {p.note && <p className="rounded-xl bg-soft p-3 text-sm">{p.note}</p>}
         <div className="flex flex-wrap items-center gap-2">
           <button onClick={() => set(n - 1)} className="square border border-line" aria-label="Scade cantitatea"><Minus className="size-4" /></button>
           <span className="w-8 text-center font-bold" aria-live="polite">{n}</span>

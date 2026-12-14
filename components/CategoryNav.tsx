@@ -14,7 +14,7 @@ export default function CategoryNav() {
           return (
             <li key={href} className="shrink-0">
               <Link href={href} aria-current={path === href ? "page" : undefined}
-                className={`flex min-h-12 items-center px-4 font-display text-lg font-semibold ${on ? "bg-brand" : "hover:bg-white/15"}`}>
+                className={`flex min-h-12 items-center rounded-full px-4 font-display text-lg font-semibold ${on ? "bg-brand" : "hover:bg-white/15"}`}>
                 {c.label}
               </Link>
             </li>

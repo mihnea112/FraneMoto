@@ -14,7 +14,7 @@ const BRANDS = [...new Set(VEHICLES.map((v) => v.brand))];
 export default function Home() {
   return (
     <div className="space-y-12">
-      <section className="-mx-4 -mt-6 bg-brand px-4 py-10 text-white md:-mx-8 md:px-8 lg:-mt-8 lg:py-16 xl:-mx-12 xl:px-12">
+      <section className="-mx-4 -mt-6 rounded-b-[2rem] bg-brand px-4 py-10 text-white md:-mx-8 md:px-8 lg:-mt-8 lg:py-16 xl:-mx-12 xl:px-12">
         <h1 className="font-display text-5xl font-bold leading-[1.05] sm:text-6xl xl:text-7xl">Frână și ambreiaj<br />pentru ce conduci</h1>
         <p className="mb-8 mt-3 text-lg">Motociclete, scootere, ATV și SXS. Alege modelul și vezi doar piesele compatibile.</p>
         <Finder />
@@ -26,7 +26,7 @@ export default function Home() {
         <h2 className="head">Categorii</h2>
         <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {CATEGORIES.map((c) => (
-            <li key={c.id} className="border border-line">
+            <li key={c.id} className="overflow-hidden rounded-2xl border border-line">
               <Link href={`/piese/${c.id}`} className="group block p-4">
                 <span className="relative block h-36">
                   <Image src={`/img/cat-${c.id}.webp`} alt="" fill sizes="(min-width:640px) 25vw, 100vw" className="object-contain" />

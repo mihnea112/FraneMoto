@@ -26,13 +26,13 @@ export default function WheelSelector({ vehicle, children }: { vehicle: Vehicle;
     <div className="grid items-start gap-8 lg:grid-cols-2 xl:gap-12">
       {/* the box keeps the photo's own shape, so the spots stay on the wheels */}
       <figure className="mx-auto w-full lg:sticky lg:top-24" style={{ maxWidth: `${(75 * w) / h}vh` }}>
-        <div className="relative overflow-hidden bg-soft" style={{ aspectRatio: `${w} / ${h}` }}>
+        <div className="relative overflow-hidden rounded-2xl bg-soft" style={{ aspectRatio: `${w} / ${h}` }}>
           <Image src={photo.src} alt={photo.generic ? "Imagine ilustrativă" : name} fill priority sizes="(min-width:1024px) 50vw, 100vw" className="object-cover" />
           {SPOTS.map(({ id, label, name: spotName }) => (
             <button key={id} onClick={() => toggle(id)} aria-pressed={side === id} aria-label={spotName}
               style={{ left: `${photo.wheels[id][0]}%`, top: `${photo.wheels[id][1]}%` }}
               className={`absolute grid aspect-square w-[15%] min-w-11 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-2 transition-colors ${side === id ? "border-brand bg-brand/30" : "border-white bg-black/10 hover:border-brand"}`}>
-              <span className={`px-2 py-0.5 text-xs font-bold text-white sm:text-sm ${side === id ? "bg-brand" : "bg-ink"}`}>{label}</span>
+              <span className={`rounded-full px-2 py-0.5 text-xs font-bold text-white sm:text-sm ${side === id ? "bg-brand" : "bg-ink"}`}>{label}</span>
             </button>
           ))}
         </div>

@@ -60,7 +60,7 @@ export default function Checkout() {
           {FIELDS.map((f) => (
             <label key={f.id} className={f.id === "address" ? "sm:col-span-2" : ""}>
               <span className="mb-1 block text-sm font-semibold">{f.label}</span>
-              <input name={f.id} type={f.type} autoComplete={f.auto} required className="h-12 w-full border border-line px-3 text-base" />
+              <input name={f.id} type={f.type} autoComplete={f.auto} required className="h-12 w-full rounded-xl border border-line px-3 text-base" />
             </label>
           ))}
         </fieldset>
@@ -84,7 +84,7 @@ export default function Checkout() {
         <p className="flex justify-between py-3 text-lg font-bold"><span>Total produse</span><span>{lei(total)}</span></p>
         <p className="mb-3 text-sm text-muted">Transportul nu este inclus.</p>
         <button disabled={sending} className="btn w-full disabled:opacity-50">{sending ? "Se trimite..." : "Trimite comanda"}</button>
-        {error && <p role="alert" className="mt-3 bg-soft p-3 text-sm">{error}</p>}
+        {error && <p role="alert" className="mt-3 rounded-xl bg-soft p-3 text-sm">{error}</p>}
       </aside>
     </form>
   );

@@ -28,10 +28,10 @@ h1, h2 { text-wrap: balance; }
   .wrap { @apply w-full px-4 md:px-8 xl:px-12; }
   .sheet { @apply border-t-4 border-ink; }
   .cards { @apply grid gap-3; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); }
-  .cards > * { @apply border border-line; }
-  .btn { @apply press inline-flex min-h-12 items-center justify-center gap-2 bg-ink px-5 font-display text-lg font-bold text-white hover:bg-brand; }
-  .square { @apply press grid size-11 shrink-0 place-items-center hover:bg-soft; }
-  .choice { @apply press min-h-14 border-2 border-ink px-5 font-display text-xl font-semibold hover:bg-ink hover:text-white; }
+  .cards > * { @apply overflow-hidden rounded-2xl border border-line; }
+  .btn { @apply press inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-ink px-5 font-display text-lg font-bold text-white hover:bg-brand; }
+  .square { @apply press grid size-11 shrink-0 place-items-center rounded-full hover:bg-soft; }
+  .choice { @apply press min-h-14 rounded-2xl border-2 border-ink px-5 font-display text-xl font-semibold hover:bg-ink hover:text-white; }
   .title { @apply font-display text-4xl font-bold leading-none md:text-5xl; }
   .head { @apply mb-3 font-display text-2xl font-bold ; }
 }

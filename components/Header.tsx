@@ -29,9 +29,9 @@ function SearchBox() {
       <Search className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-muted" />
       <input id="q" type="search" value={q} onChange={(e) => setQ(e.target.value)} autoComplete="off"
         placeholder="Caută model sau categorie..."
-        className="h-11 w-full border-2 border-ink pl-12 pr-4 text-base" />
+        className="h-12 w-full rounded-full border-2 border-ink bg-[#e4e4e4] pl-12 pr-5 text-base placeholder:text-[#454545]" />
       {words.length > 0 && (
-        <ul className="absolute inset-x-0 top-14 z-40 bg-white shadow-[0_12px_32px_-8px_rgb(21_24_26/0.25)]">
+        <ul className="absolute inset-x-0 top-14 z-40 overflow-hidden rounded-3xl border border-line bg-white shadow-[0_12px_32px_-8px_rgb(21_24_26/0.25)]">
           {cats.map((c) => (
             <li key={c.id}>
               <Link href={`/piese/${c.id}`} onClick={() => setQ("")} className="block px-4 py-3 hover:bg-soft">

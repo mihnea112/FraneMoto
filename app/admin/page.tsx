@@ -16,7 +16,7 @@ export default async function Admin({ searchParams }: { searchParams: Promise<{ 
   const { status } = await searchParams;
   const all = (await readOrders()).reverse();
   const orders = status ? all.filter((o) => o.status === status) : all;
-  const tab = (on: boolean) => `flex min-h-11 items-center px-4 text-sm font-semibold ${on ? "bg-ink text-white" : "bg-soft"}`;
+  const tab = (on: boolean) => `flex min-h-11 items-center rounded-full px-4 text-sm font-semibold ${on ? "bg-ink text-white" : "bg-soft"}`;
 
   return (
     <div className="space-y-5">
@@ -29,7 +29,7 @@ export default async function Admin({ searchParams }: { searchParams: Promise<{ 
       </nav>
       {!orders.length && <p className="sheet pt-4">Nu există comenzi aici.</p>}
       {orders.map((o) => (
-        <article key={o.id} className="bg-white">
+        <article key={o.id} className="overflow-hidden rounded-2xl bg-white">
           <header className="flex flex-wrap items-center justify-between gap-3 border-b border-line p-3">
             <h2 className="font-bold">
               Comanda #{o.id} · {lei(o.total)}
@@ -37,7 +37,7 @@ export default async function Admin({ searchParams }: { searchParams: Promise<{ 
             </h2>
             <form action={changeStatus} className="flex gap-2">
               <input type="hidden" name="id" value={o.id} />
-              <select key={o.status} name="status" defaultValue={o.status} aria-label={`Status comanda ${o.id}`} className="h-11 border border-line px-3">
+              <select key={o.status} name="status" defaultValue={o.status} aria-label={`Status comanda ${o.id}`} className="h-11 rounded-xl border border-line px-3">
                 {STATUSES.map((s) => <option key={s}>{s}</option>)}
               </select>
               <button className="btn">Salvează</button>

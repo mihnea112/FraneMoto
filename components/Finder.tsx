@@ -29,7 +29,7 @@ export default function Finder() {
           <label key={s.key} className="block">
             <span className="mb-1 block font-display text-lg font-semibold ">{i + 1}. {s.label}</span>
             <select value={sel[i] ?? ""} disabled={!enabled} onChange={(e) => setSel([...sel.slice(0, i), e.target.value])}
-              className="h-14 w-full border-0 bg-white px-3 text-base font-semibold text-ink disabled:bg-white/60">
+              className="h-14 w-full rounded-xl border-0 bg-white px-3 text-base font-semibold text-ink disabled:bg-white/60">
               <option value="">Alege</option>
               {options.map((o) => <option key={o} value={o}>{s.key === "type" ? TYPES.find((t) => t.id === o)!.label : o}</option>)}
             </select>
