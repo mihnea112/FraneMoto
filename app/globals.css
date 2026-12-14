@@ -1,0 +1,49 @@
+/* Parts counter: white stock, black rails, one solid red vehicle finder, narrow PT Sans headings like a printed parts list. */
+@import "tailwindcss";
+
+@theme {
+  --color-brand: #cc0a12;
+  --color-ink: #101010;
+  --color-muted: #555555;
+  --color-line: #d6d6d6;
+  --color-soft: #efefef;
+  --font-sans: var(--font-body), Arial, sans-serif;
+  --font-display: var(--font-head), "Arial Narrow", sans-serif;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+body { @apply bg-white text-ink; }
+button, a, select { cursor: pointer; }
+button:disabled, select:disabled { cursor: default; }
+:focus-visible { outline: 3px solid var(--color-brand); outline-offset: 2px; }
+h1, h2 { text-wrap: balance; }
+
+/* every pressable gives way slightly under the finger */
+@utility press {
+  transition: transform 160ms var(--ease-out), background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+  &:active:not(:disabled) { transform: scale(0.97); }
+}
+
+@layer components {
+  .wrap { @apply w-full px-4 md:px-8 xl:px-12; }
+  .sheet { @apply border-t-4 border-ink; }
+  .cards { @apply grid gap-3; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); }
+  .cards > * { @apply border border-line; }
+  .btn { @apply press inline-flex min-h-12 items-center justify-center gap-2 bg-ink px-5 font-display text-lg font-bold text-white hover:bg-brand; }
+  .square { @apply press grid size-11 shrink-0 place-items-center hover:bg-soft; }
+  .choice { @apply press min-h-14 border-2 border-ink px-5 font-display text-xl font-semibold hover:bg-ink hover:text-white; }
+  .title { @apply font-display text-4xl font-bold leading-none md:text-5xl; }
+  .head { @apply mb-3 font-display text-2xl font-bold ; }
+}
+
+.no-bar { scrollbar-width: none; }
+
+/* the parts panel arrives from just below when a wheel is tapped */
+.arrive { transition: opacity 220ms var(--ease-out), transform 220ms var(--ease-out);
+  @starting-style { opacity: 0; transform: translateY(10px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .press { transition: none; }
+  .press:active:not(:disabled) { transform: none; }
+  .arrive { transition: opacity 200ms ease; @starting-style { transform: none; } }
+}
